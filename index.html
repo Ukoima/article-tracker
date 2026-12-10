@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track your accepted article</title>
+<style>
+:root{--bg:#f4f4f4;--card:#fff;--ink:#212121;--mute:#666;--line:#d9d9d9;--or:#ff6c00;--blue:#1b75bb;--err:#c0392b;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--card:#1c222a;--ink:#eceff1;--mute:#a3acb5;--line:#39434e;--blue:#3a92d8;--err:#ff7b6b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Helvetica Neue",Arial,sans-serif}
+body.gv{background:#fff;color:#222}
+header{background:var(--card);border-bottom:3px solid var(--or);padding:14px 20px;display:flex;align-items:center;gap:10px}
+header b{font:700 22px Georgia,serif}
+header i{width:12px;height:12px;background:var(--or);border-radius:2px}
+header span{margin-left:auto;color:var(--mute);font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:24px 16px}
+main.g{max-width:1140px;padding:0 20px 40px}
+a{color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px}
+#track{max-width:480px;margin:0 auto}
+h1{font-size:22px;font-weight:400;text-align:center;margin:0 0 12px}
+label{display:block;color:var(--blue);margin-top:18px}
+label em{color:var(--err);font-style:normal}
+input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 2px;font:inherit}
+input:focus{outline:0;border-bottom:2px solid var(--blue)}
+input[aria-invalid=true]{border-bottom-color:var(--err)}
+.err{display:block;color:var(--err);font-size:13px;min-height:18px}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:3px;padding:10px 22px;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+#alert{display:none;border-left:4px solid var(--err);background:rgba(192,57,43,.1);padding:8px 12px;font-size:14px}
+.fine{border-top:1px solid var(--line);margin-top:22px;padding-top:12px;font-size:12.5px;color:var(--mute)}
+.fine b{display:block;color:var(--ink);font-size:13.5px;margin-top:10px}
+#emh{font:13px Arial,Helvetica,sans-serif}
+#emh a{text-decoration:none}
+.eh{background:#003468;color:#fff;height:75px;display:flex;align-items:center;gap:30px;padding:0 33px;position:relative}
+.eb{width:34px;height:34px;border-radius:50%;background:#2b8fd6;box-shadow:0 0 0 2px rgba(255,255,255,.3);display:grid;place-items:center;font:700 15px Arial,sans-serif;font-style:normal;flex:none}
+.eh b{font-size:19px;font-weight:400}
+.usr{position:absolute;top:8px;right:28px;display:flex;gap:8px;align-items:center}
+.usr a,.usr summary{color:#fff}
+.en{background:#e2e7eb;min-height:38px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 34px;padding:0 20px 0 max(20px,calc((100% - 1100px)/2 + 5px))}
+.en a,.en summary{color:#222;font-size:14px}
+.dd{position:relative}
+.dd summary{list-style:none;cursor:pointer}
+.dd summary::-webkit-details-marker{display:none}
+.dd summary::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 2px 3px 8px}
+.en summary::after{color:#1a7aa6}
+.dm{position:absolute;top:100%;left:0;z-index:5;min-width:170px;padding:6px 0;background:#fff;border:1px solid #cfd6dd;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.usr .dm{left:auto;right:0}
+.dm a{display:block;padding:6px 14px;color:#222;font-size:13px;white-space:nowrap}
+#grid{display:none;font:12.5px Arial,Helvetica,sans-serif;color:#222;padding-top:36px}
+#grid h2{margin:0;font-size:15.6px;display:flex;align-items:center;gap:14px}
+#back{display:flex}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:11px 0 10px}
+.rp{appearance:none;border:0;border-radius:2px;height:28px;margin-left:8px;padding:0 26px 0 10px;background:#e6eef7 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%231a7aa6' stroke-width='2'/></svg>") no-repeat right 9px center;color:#222;font:12.5px Arial,sans-serif}
+.wrap{overflow-x:auto}
+table{width:100%;min-width:960px;table-layout:fixed;border-collapse:collapse}
+th{background:#003468;color:#fff;text-align:left;vertical-align:middle;height:103px;padding:0 10px 0 22px;font-size:12.5px;line-height:15px}
+th.ac{vertical-align:bottom;padding-bottom:22px}
+th button[data-k]{all:unset;cursor:pointer;font-weight:700}
+th button[data-k]::after{content:" \25B2";font-size:10px;margin-left:5px}
+th[aria-sort=ascending] button::after{color:#4fb4f2}
+th[aria-sort=descending] button::after{content:" \25BC";color:#4fb4f2}
+.plus{all:unset;cursor:pointer;display:inline-block;width:15px;height:15px;line-height:15px;text-align:center;background:#2f8fe0;color:#fff;font-weight:700;border-radius:2px;margin:0 22px 0 4px;vertical-align:middle}
+.fx{width:22px;height:22px;vertical-align:middle;cursor:pointer}
+td{height:225px;padding:0 8px 0 20px;background:#f5f6f8;border:1px solid #dfe3e8}
+td:nth-child(2){padding:0 4px 0 14px}
+td.t{padding-left:13px;font:12.5px/17px Calibri,Carlito,"Segoe UI",Arial,sans-serif}
+.lnk{all:unset;cursor:pointer;color:#1a7aa6;font-size:13px}
+.menu{display:inline-block;margin-top:8px;padding:4px 0;background:#fff;border:1px solid #cfd6dd;box-shadow:0 2px 5px rgba(0,0,0,.12)}
+.menu[hidden]{display:none}
+.menu a{display:block;padding:5px 14px;color:#1a7aa6;text-decoration:none}
+#detail{display:none;margin-top:18px;padding:16px 20px;border:1px solid #dfe3e8;background:#fff}
+#detail h3{margin:0 0 6px;font-size:15px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:8px 0 0}
+dt{color:#666}dd{margin:0}
+</style>
+</head>
+<body>
+<header id="h1"><i></i><b>Elsevier</b><span></span></header>
+<div id="emh" hidden>
+  <div class="eh"><i class="eb">em</i><b id="jt"></b>
+    <div class="usr"><details class="dd"><summary id="un"></summary><div class="dm"><a href="#" class="bk">Track Manuscript</a></div></details><span>|</span><a href="#" class="bk">Logout</a></div>
+  </div>
+  <nav class="en"><a href="#" class="bk">Home</a><a href="#" class="bk">Main Menu</a><a href="https://www.editorialmanager.com" target="_blank" rel="noopener">Submit a Manuscript</a>
+    <details class="dd"><summary>About</summary><div class="dm"><a href="https://www.elsevier.com/authors" target="_blank" rel="noopener">Instructions for Authors</a></div></details>
+    <details class="dd"><summary>Help</summary><div class="dm"><a href="mailto:support@example.com">Customer Support</a></div></details></nav>
+</div>
+<main>
+
+<section id="track" class="card">
+  <h1>Track your accepted article</h1>
+  <div id="f">
+    <label for="ref">Our reference:<em>*</em></label>
+    <input id="ref" autocomplete="off" placeholder="e.g. ABCD1234 or ABCD_e1234">
+    <small class="err" id="e-ref"></small>
+    <label for="sn">Corresponding author surname:<em>*</em></label>
+    <input id="sn" autocomplete="family-name">
+    <small class="err" id="e-sn"></small>
+    <p><button class="btn" type="button" id="go">Track Article &gt;</button></p>
+    <div id="alert" role="alert"></div>
+  </div>
+  <div class="fine">
+    “Our reference” (e.g. ABCD1234, ABCD_e1234) is provided in the “Production has begun” e-mail we sent to you.
+    <b>Article not yet accepted?</b>Please use the online submission system to check the status of your article.
+    <b>Problems finding your article?</b>Please contact <a href="mailto:support@example.com">Customer Support</a>.
+  </div>
+</section>
+
+<section id="grid">
+  <h2><a href="#" class="bk" id="back" title="Back to Track Manuscript" aria-label="Back to Track Manuscript"><svg width="17" height="14" viewBox="0 0 17 14"><path d="M16 7H2M7.5 1.5L2 7l5.5 5.5" fill="none" stroke="#000" stroke-width="2"/></svg></a>Submissions with an Editorial Office Decision for Author</h2>
+  <div class="bar" id="bt"></div>
+  <div class="wrap"><table><colgroup><col style="width:13%"><col style="width:12%"><col style="width:11%"><col style="width:10%"><col style="width:8%"><col style="width:24.5%"><col style="width:10.5%"><col style="width:11%"></colgroup>
+  <thead><tr id="hr"></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="bar" id="bb"></div>
+  <div id="detail"></div>
+</section>
+
+</main>
+<script>
+const COLS=[['ms','Manuscript Number'],['t','Title'],['s','Initial Date Submitted'],['u','Status Date'],['st','Current Status'],['a','Date Final Disposition Set'],['f','Final Disposition']];
+// Database: records are loaded from data.json (keep it in the same folder as this page).
+// To add or change an article, edit data.json only. Dates use YYYY-MM-DD. Leave "reference" and
+// "dateFinalDisposition" as null while a manuscript is still with the editor.
+let DB=[],dbError='';
+// Copy of the records, used only when this page is opened straight from disk (file://), where browsers block data.json.
+const FALLBACK=[
+{"manuscriptNumber": "ASD-D-26-2727", "reference": "WERTY1345", "title": "Low-Dose Aspirin and Preeclampsia Prevention", "journal": "Journal of Clinical", "authorSurname": "Okafor1", "authorFullName": "Chidinma Okafo", "dateSubmitted": "2026-02-11", "statusDate": "2026-07-20", "dateFinalDisposition": "2026-09-20"},
+{"manuscriptNumber": "JCLIN-D-26-00977", "reference": null, "title": "Maternal Anaemia and Neonatal Outcomes: A Cohort Study", "journal": "Journal of Clinical Epidemiology", "authorSurname": "Okafor", "authorFullName": "Chidinma Okafor", "dateSubmitted": "2026-10-14", "statusDate": "2026-10-30", "dateFinalDisposition": null},
+{"manuscriptNumber": "JHYDR-D-26-00231", "reference": "EFGH_e5678", "title": "Machine Learning for Rainfall Forecasting in Humid Tropical Catchments", "journal": "Journal of Hydrology", "authorSurname": "Okafor", "authorFullName": "Chidinma Okafor", "dateSubmitted": "2026-01-20", "statusDate": "2026-07-15", "dateFinalDisposition": "2026-07-15"},
+{"manuscriptNumber": "MATLT-D-26-00340", "reference": "NPQR3456", "title": "Green Synthesis of Silver Nanoparticles Using Neem Leaf Extract", "journal": "Materials Letters", "authorSurname": "Adeyemi", "authorFullName": "Tunde Adeyemi", "dateSubmitted": "2026-05-02", "statusDate": "2026-11-10", "dateFinalDisposition": "2026-11-10"},
+{"manuscriptNumber": "MATLT-D-26-00512", "reference": null, "title": "Thermal Stability of Neem-Derived Nanocomposite Films", "journal": "Materials Letters", "authorSurname": "Adeyemi", "authorFullName": "Tunde Adeyemi", "dateSubmitted": "2026-09-02", "statusDate": "2026-09-20", "dateFinalDisposition": null},
+{"manuscriptNumber": "CORSC-D-26-00877", "reference": "JKLM9012", "title": "Corrosion Behaviour of Coated Steel Pipelines in Marine Environments", "journal": "Corrosion Science", "authorSurname": "Bello", "authorFullName": "Aisha Bello", "dateSubmitted": "2025-11-03", "statusDate": "2026-05-30", "dateFinalDisposition": "2026-05-30"}
+];
+const DATE=/^\d{4}-\d{2}-\d{2}$/;
+function readDB(list){
+  if(!Array.isArray(list))throw new Error('data.json must be a list of records inside [ ].');
+  return list.map((r,i)=>{
+    const n='Record '+(i+1);
+    if(!r||typeof r!=='object')throw new Error(n+' is not a { … } block.');
+    for(const k of ['manuscriptNumber','title','journal','authorSurname','authorFullName','dateSubmitted','statusDate'])
+      if(!r[k])throw new Error(n+' is missing “'+k+'”.');
+    for(const k of ['dateSubmitted','statusDate','dateFinalDisposition'])
+      if(r[k]&&!DATE.test(r[k]))throw new Error(n+': “'+k+'” must look like 2026-07-20.');
+    return {ms:r.manuscriptNumber,ref:r.reference||null,t:r.title,j:r.journal,c:r.authorSurname,cn:r.authorFullName,s:r.dateSubmitted,u:r.statusDate,a:r.dateFinalDisposition||null};
+  });
+}
+const dbReady=(/^https?:$/.test(location.protocol)
+  ?fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('data.json was not found (HTTP '+r.status+').');return r.json()})
+  :Promise.resolve(FALLBACK))
+  .then(d=>{DB=readDB(d)})
+  .catch(e=>{dbError='We couldn’t load the article database. '+(e instanceof SyntaxError?'data.json is not valid JSON, so check for a missing comma or quote.':e.message)})
+  .then(()=>{if(dbError){const a=document.getElementById('alert');a.textContent=dbError;a.style.display='block'}});
+
+const $=id=>document.getElementById(id);
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const fmt=d=>{const[y,m,x]=d.split('-');return MON[+m-1]+'-'+x+'-'+y.slice(2)};
+let rows=[],sel=null,size=10,sort={k:'f',d:-1};
+
+function setErr(id,msg){$('e-'+id).textContent=msg;$(id).setAttribute('aria-invalid',String(!!msg))}
+
+// Step 1: verify reference + surname
+async function track(){
+  const ref=$('ref').value.trim(),sn=$('sn').value.trim();
+  $('alert').style.display='none';
+  setErr('ref',!ref?'Enter our reference.':/^[a-z]{2,6}(_e)?\d{3,6}$/i.test(ref)?'':'Use a format like ABCD1234 or ABCD_e1234.');
+  setErr('sn',sn?'':'Enter the corresponding author surname.');
+  if($('e-ref').textContent||$('e-sn').textContent)return;
+  await dbReady;
+  if(dbError){$('alert').textContent=dbError;$('alert').style.display='block';return}
+  const hit=DB.find(a=>a.ref&&a.ref.toLowerCase()===ref.toLowerCase()&&norm(a.c)===norm(sn));
+  if(!hit){
+    $('alert').textContent='We couldn’t find an accepted article for that reference and surname. Check the details in your “Production has begun” e-mail.';
+    $('alert').style.display='block';return;
+  }
+  // Step 2: show every submission for this author, with the tracked one highlighted
+  sel=hit;
+  rows=DB.filter(a=>a.j===hit.j&&norm(a.c)===norm(hit.c)).map(a=>({...a,st:a.a?'COMPLETED-ACCEPTED':'WITH EDITOR',f:a.a?'ACCEPTED':''}));
+  show(true,hit);draw();
+}
+$('go').onclick=track;
+$('f').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')track()});
+
+function show(on,h){
+  $('track').style.display=on?'none':'block';$('grid').style.display=on?'block':'none';
+  $('h1').style.display=on?'none':'';$('emh').hidden=!on;
+  document.body.className=on?'gv':'';document.querySelector('main').className=on?'g':'';
+  if(on){$('jt').textContent=h.j;$('un').textContent=h.cn;document.title=h.j}
+  else{$('detail').style.display='none';document.title='Track your accepted article'}
+}
+function draw(){
+  const {k,d}=sort,pages=Math.max(1,Math.ceil(rows.length/size));
+  rows.sort((a,b)=>((a[k]||'')>(b[k]||'')?1:(a[k]||'')<(b[k]||'')?-1:0)*d);
+  const bar=`<span>Page: 1 of ${pages} (${rows.length} total completed submissions)</span><div>Results per page <select class="rp" aria-label="Results per page">${[10,25,50].map(n=>`<option${n===size?' selected':''}>${n}</option>`).join('')}</select></div>`;
+  $('bt').innerHTML=$('bb').innerHTML=bar;
+  $('hr').innerHTML='<th class="ac">Action <button class="plus" data-act="xp" title="Expand all action links">+</button><svg class="fx" data-act="rs" viewBox="0 0 24 24" aria-label="Reset sorting"><path d="M3 4h14l-5.5 7v6l-3 2v-8z" fill="none" stroke="#5bb0ea" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 14l5 5m0-5l-5 5" stroke="#5bb0ea" stroke-width="1.6"/></svg></th>'
+    +COLS.map(([c,l])=>`<th aria-sort="${c===k?(d>0?'ascending':'descending'):'none'}"><button data-k="${c}">${l}</button></th>`).join('');
+  $('tb').innerHTML=rows.slice(0,size).map(a=>`<tr><td><button class="lnk" data-m="1">Action Links</button><div class="menu" hidden><a href="#" data-v="${a.ms}">View Details</a></div></td><td>${a.ms}</td><td class="t">${a.t}</td><td>${fmt(a.s)}</td><td>${fmt(a.u)}</td><td>${a.st}</td><td>${a.a?fmt(a.a):''}</td><td>${a.f}</td></tr>`).join('');
+}
+function detail(a){
+  const el=$('detail');
+  el.innerHTML=`<h3>${a.t}</h3><dl><dt>Manuscript number</dt><dd>${a.ms}</dd><dt>Our reference</dt><dd>${a.ref||'Assigned on acceptance'}</dd><dt>Journal</dt><dd>${a.j}</dd><dt>Corresponding author</dt><dd>${a.cn}</dd><dt>Initial date submitted</dt><dd>${fmt(a.s)}</dd><dt>Current status</dt><dd>${a.st}</dd></dl>`;
+  el.style.display='block';el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('hr').onclick=e=>{
+  const el=e.target.closest('[data-act],[data-k]');if(!el)return;
+  if(el.dataset.k){const c=el.dataset.k;sort={k:c,d:sort.k===c?-sort.d:1}}
+  else if(el.dataset.act==='rs')sort={k:'f',d:-1};
+  else{const m=[...document.querySelectorAll('.menu')],o=m.some(x=>x.hidden);m.forEach(x=>x.hidden=!o);el.textContent=o?'\u2212':'+';return}
+  draw();
+};
+$('tb').onclick=e=>{
+  const m=e.target.closest('[data-m]'),v=e.target.closest('[data-v]');
+  if(m)m.nextElementSibling.hidden=!m.nextElementSibling.hidden;
+  if(v){e.preventDefault();detail(rows.find(a=>a.ms===v.dataset.v))}
+};
+document.addEventListener('change',e=>{if(e.target.classList.contains('rp')){size=+e.target.value;draw()}});
+document.addEventListener('click',e=>document.querySelectorAll('details.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false}));
+document.querySelectorAll('.bk').forEach(a=>a.onclick=e=>{
+  e.preventDefault();show(false);
+  $('ref').value='';$('sn').value='';setErr('ref','');setErr('sn','');$('alert').style.display='none';
+});
+</script>
+</body>
+</html>

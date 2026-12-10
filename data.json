@@ -1,0 +1,68 @@
+[
+  {
+    "manuscriptNumber": "ASD-D-26-2727",
+    "reference": "WERTY1345",
+    "title": "Low-Dose Aspirin and Preeclampsia Prevention",
+    "journal": "Journal of Clinical",
+    "authorSurname": "Okafor1",
+    "authorFullName": "Chidinma Okafo",
+    "dateSubmitted": "2026-02-11",
+    "statusDate": "2026-07-20",
+    "dateFinalDisposition": "2026-09-20"
+  },
+  {
+    "manuscriptNumber": "JCLIN-D-26-00977",
+    "reference": null,
+    "title": "Maternal Anaemia and Neonatal Outcomes: A Cohort Study",
+    "journal": "Journal of Clinical Epidemiology",
+    "authorSurname": "Okafor",
+    "authorFullName": "Chidinma Okafor",
+    "dateSubmitted": "2026-10-14",
+    "statusDate": "2026-10-30",
+    "dateFinalDisposition": null
+  },
+  {
+    "manuscriptNumber": "JHYDR-D-26-00231",
+    "reference": "EFGH_e5678",
+    "title": "Machine Learning for Rainfall Forecasting in Humid Tropical Catchments",
+    "journal": "Journal of Hydrology",
+    "authorSurname": "Okafor",
+    "authorFullName": "Chidinma Okafor",
+    "dateSubmitted": "2026-01-20",
+    "statusDate": "2026-07-15",
+    "dateFinalDisposition": "2026-07-15"
+  },
+  {
+    "manuscriptNumber": "MATLT-D-26-00340",
+    "reference": "NPQR3456",
+    "title": "Green Synthesis of Silver Nanoparticles Using Neem Leaf Extract",
+    "journal": "Materials Letters",
+    "authorSurname": "Adeyemi",
+    "authorFullName": "Tunde Adeyemi",
+    "dateSubmitted": "2026-05-02",
+    "statusDate": "2026-11-10",
+    "dateFinalDisposition": "2026-11-10"
+  },
+  {
+    "manuscriptNumber": "MATLT-D-26-00512",
+    "reference": null,
+    "title": "Thermal Stability of Neem-Derived Nanocomposite Films",
+    "journal": "Materials Letters",
+    "authorSurname": "Adeyemi",
+    "authorFullName": "Tunde Adeyemi",
+    "dateSubmitted": "2026-09-02",
+    "statusDate": "2026-09-20",
+    "dateFinalDisposition": null
+  },
+  {
+    "manuscriptNumber": "CORSC-D-26-00877",
+    "reference": "JKLM9012",
+    "title": "Corrosion Behaviour of Coated Steel Pipelines in Marine Environments",
+    "journal": "Corrosion Science",
+    "authorSurname": "Bello",
+    "authorFullName": "Aisha Bello",
+    "dateSubmitted": "2025-11-03",
+    "statusDate": "2026-05-30",
+    "dateFinalDisposition": "2026-05-30"
+  }
+]
